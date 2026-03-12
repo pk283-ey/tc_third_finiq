@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 216 50% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 50% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 50% 9%;
+
+    --primary: 216 50% 9%;
+    --primary-foreground: 43 45% 54%;
+
+    --secondary: 220 20% 97%;
+    --secondary-foreground: 216 50% 9%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 43 45% 54%;
+    --accent-foreground: 216 50% 9%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 86%;
+    --input: 216 50% 9%;
+    --ring: 43 45% 54%;
+
+    --radius: 0.5rem;
+
+    /* FinSight custom tokens */
+    --navy: 216 50% 9%;
+    --gold: 43 45% 54%;
+    --gold-light: 43 80% 95%;
+    --canvas: 228 33% 97%;
+
+    --sidebar-background: 216 50% 9%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 43 45% 54%;
+    --sidebar-primary-foreground: 216 50% 9%;
+    --sidebar-accent: 216 40% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 216 30% 18%;
+    --sidebar-ring: 43 45% 54%;
+  }
+
+  .dark {
+    --background: 216 50% 9%;
+    --foreground: 0 0% 98%;
+    --card: 216 45% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 216 45% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 43 45% 54%;
+    --primary-foreground: 216 50% 9%;
+    --secondary: 216 30% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 216 30% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 43 45% 54%;
+    --accent-foreground: 216 50% 9%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 216 30% 18%;
+    --input: 216 30% 18%;
+    --ring: 43 45% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  @keyframes pill-glow {
+    0%, 100% {
+      box-shadow: 0 0 8px 0 hsl(43 45% 54% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 20px 2px hsl(43 45% 54% / 0.35);
+    }
+  }
+
+  @keyframes border-pulse {
+    0%, 100% {
+      border-color: hsl(220 13% 86%);
+    }
+    50% {
+      border-color: hsl(43 45% 54%);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes progress-fill {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+}
